@@ -1,4 +1,5 @@
 
+  (function () {
     const tagId = "G-2FP59HWECJ";
     const site = new URL('https://' + "beheresoftly-lab.github.io/digitalgarden");
     const cookiePath = site.pathname.replace(/\/$/, '') + '/';
@@ -97,4 +98,5 @@
     document.addEventListener('nav', () => { render(); pageview(); });
     render();
     enable();
+  })();
   
