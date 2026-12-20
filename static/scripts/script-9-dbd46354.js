@@ -18,16 +18,16 @@
 
     const denied = { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
     const enabled = { ...denied, analytics_storage: 'granted' };
-    const priorConsentRegions = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
     function gtag() { window.dataLayer.push(arguments); }
     function render() {
       const settings = document.querySelector('[data-analytics-settings]');
       if (!settings) return;
       settings.hidden = false;
-      settings.querySelector('[data-analytics-status]').textContent = choice === 'granted'
-        ? '目前：已啟用' : choice === 'denied' ? '目前：已停用' : '目前：依地區預設';
+      settings.querySelector('[data-analytics-status]').textContent = choice === 'denied'
+        ? '目前：已停用' : '目前：已啟用';
       for (const button of settings.querySelectorAll('[data-analytics-choice]')) {
-        button.setAttribute('aria-pressed', String(button.dataset.analyticsChoice === choice));
+        button.hidden = button.dataset.analyticsChoice === 'denied'
+          ? choice === 'denied' : choice !== 'denied';
       }
     }
     function pageview() {
@@ -48,7 +48,6 @@
       window[disableKey] = false;
       window.dataLayer = window.dataLayer || [];
       gtag('consent', 'default', enabled);
-      gtag('consent', 'default', { ...denied, region: priorConsentRegions });
       if (choice === 'granted') gtag('consent', 'update', enabled);
       const script = document.createElement('script');
       script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(tagId);
