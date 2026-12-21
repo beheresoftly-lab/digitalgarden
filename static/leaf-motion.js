@@ -15,6 +15,16 @@ function mount(map) {
     const [a, b] = el.dataset.pair.split(" ").map((id) => nodes.find((n) => n.id === id))
     return { el, a, b }
   })
+  for (const node of nodes) {
+    const incident = edges.filter(({ a, b }) => a === node || b === node)
+    const highlight = () => {
+      const active = node.el.matches(":hover, :focus-visible")
+      for (const { el } of incident) el.classList.toggle("connected", active)
+    }
+    for (const event of ["pointerenter", "pointerleave", "focus", "blur"]) {
+      node.el.addEventListener(event, highlight)
+    }
+  }
   const controls = map.nextElementSibling
   const clamp = (v, min, max) => Math.max(min, Math.min(max, v))
   let w,
